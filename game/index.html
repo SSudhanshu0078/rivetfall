@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivetfall — a contraption yard</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Rivetfall yard: build with the mouse, run with Space"></canvas>
+
+<header id="topbar">
+  <div class="brand"><span class="brand-mark"></span><span class="brand-name">RIVETFALL</span><span class="brand-sub">contraption yard</span></div>
+  <div id="hud-strip" class="hud-strip">
+    <div class="mode" id="mode-pill">BUILD</div>
+    <div class="stat"><b id="ro-time">0.0 s</b></div>
+    <div class="stat"><span>Stress</span><span class="mini-meter"><span id="ro-stress-fill"></span></span><b id="ro-stress">0%</b></div>
+    <div class="stat"><span>Snaps</span><b id="ro-snaps">0</b></div>
+    <div class="stat"><span>Blasts</span><b id="ro-booms">0</b></div>
+    <div class="stat"><span>Goal</span><span class="mini-meter wide"><span id="ro-progress-fill"></span></span></div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-board" class="btn" title="Contract board (C)">Contracts</button>
+    <button id="btn-sample" class="btn" title="Load the foreman's sample design">Sample</button>
+    <button id="btn-undo" class="btn" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="btn-clear" class="btn" title="Clear your build">Clear</button>
+    <button id="btn-stress" class="btn toggle" title="Stress view (V)">Stress</button>
+    <button id="btn-slow" class="btn toggle" title="Slow motion (M)">Slow-mo</button>
+    <button id="btn-sound" class="btn toggle on" title="Sound (N)">Sound</button>
+    <button id="btn-run" class="btn primary" title="Run or stop (Space)">&#9654; RUN</button>
+  </div>
+</header>
+
+<aside id="brief" class="panel">
+  <div class="brief-kind" id="brief-kind"></div>
+  <h1 id="brief-title"></h1>
+  <p id="brief-text"></p>
+  <div class="objective"><span>Goal</span><strong id="brief-goal"></strong></div>
+  <div class="budget">
+    <div class="budget-row"><span>Budget</span><strong id="budget-text"></strong></div>
+    <div class="meter"><div id="budget-fill"></div></div>
+  </div>
+  <ul id="star-list" class="stars"></ul>
+</aside>
+<p class="keys" id="keys"></p>
+
+<nav id="toolbar" aria-label="Build and spawn toolbar"></nav>
+
+<div id="toast" class="toast" hidden></div>
+
+<section id="result" class="result" hidden>
+  <div class="result-card">
+    <div class="result-kind" id="result-kind"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-reason"></p>
+    <div class="result-stars" id="result-stars"></div>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="result-actions">
+      <button id="btn-retry" class="btn">Back to build</button>
+      <button id="btn-next" class="btn primary">Next contract</button>
+    </div>
+  </div>
+</section>
+
+<section id="board" class="board" hidden>
+  <div class="board-inner">
+    <h2>Contract board</h2>
+    <p class="board-sub">Rivetfall Works takes on jobs nobody else will. Pick one.</p>
+    <div id="board-cards" class="board-cards"></div>
+  </div>
+</section>
+
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
