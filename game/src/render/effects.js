@@ -96,7 +96,7 @@ function blast(fx, x, y, radius) {
   for (let i = 0; i < 26; i += 1) {
     const a = r.range(0, Math.PI * 2);
     const v = r.range(30, 200);
-    emit(fx, { kind: 'smoke', x: x + r.range(-10, 10), y: y + r.range(-10, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: r.range(1.1, 2.2), max: 2.2, size: r.range(14, 30), colour: r.chance(0.5) ? '#3b3632' : '#5a524a', gravity: -40 });
+    emit(fx, { kind: 'smoke', x: x + r.range(-10, 10), y: y + r.range(-10, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: r.range(1.1, 2.2), max: 2.2, size: r.range(12, 24), colour: r.chance(0.5) ? '#7a6f63' : '#a49582', gravity: -40 });
   }
   for (let i = 0; i < 12; i += 1) {
     const a = r.range(0, Math.PI * 2);
@@ -182,7 +182,7 @@ export function drawEffects(ctx, fx) {
   for (const p of fx.particles) {
     const t = p.life / p.max;
     if (p.kind === 'smoke' || p.kind === 'puff') {
-      ctx.globalAlpha = Math.max(0, t) * (p.kind === 'smoke' ? 0.55 : 0.45);
+      ctx.globalAlpha = Math.max(0, t) * (p.kind === 'smoke' ? 0.42 : 0.45);
       ctx.fillStyle = p.colour;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size * (1.6 - t * 0.6), 0, Math.PI * 2);

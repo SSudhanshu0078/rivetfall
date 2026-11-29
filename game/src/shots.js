@@ -99,10 +99,11 @@ const SCENES = {
     game.clock = 1.3;
   },
   /**
-   * The gorge truss built without its two cliff-face struts: it gives way under the truck, beams
-   * glowing as they pass their strength and splintering as they go.
+   * The gorge truss built without its two cliff-face struts, in the stress view: it gives way
+   * under the truck, the members carrying the load running amber to red as they pass their
+   * strength.
    */
-  run(game) {
+  run(game, ui) {
     openContract(game, 'gorge');
     clearBlueprint(game.blueprint);
     loadSample(game.blueprint, 'gorge');
@@ -110,7 +111,8 @@ const SCENES = {
     game.blueprint.parts = game.blueprint.parts.filter((p) => !(p.type === 'link' && (faceAnchors.includes(p.a) || faceAnchors.includes(p.b))));
     rebuildPreview(game);
     startRun(game);
-    playFor(game, 5.15, null);
+    playFor(game, 4.95, null);
+    ui.stressView(true);
   },
   /** Kestrel Mesa delivered: the balloon craft on the pad and the result card up. */
   result(game, ui) {
@@ -120,7 +122,7 @@ const SCENES = {
     rebuildPreview(game);
     startRun(game);
     playFor(game, 11, SAMPLES.sky.pilot);
-    fitBox(game.camera, 640, 120, 1600, 620);
+    fitBox(game.camera, 760, 170, 1500, 600);
     if (game.run.result) ui.showResult(game.contract, game.run.result, game.run);
   },
   /** The chimney contract mid-felling. */

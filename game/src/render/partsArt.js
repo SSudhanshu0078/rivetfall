@@ -20,9 +20,21 @@ export function drawBeam(ctx, kind, ax, ay, bx, by, stress = 0, options = {}) {
   ctx.rotate(angle);
   if (options.alpha !== undefined) ctx.globalAlpha = options.alpha;
   if (options.stressView) {
+    // A load map: a dark casing, the member filled with its stress colour, hot ones glowing.
+    const hot = Math.max(0, Math.min(1, (stress - 0.6) / 0.4));
+    ctx.fillStyle = 'rgba(16,18,24,0.7)';
+    roundRect(ctx, -3.5, -5, length + 7, 10, 5);
+    ctx.fill();
+    if (hot > 0) {
+      ctx.shadowColor = stressColour(stress);
+      ctx.shadowBlur = 6 + 14 * hot;
+    }
     ctx.fillStyle = stressColour(stress);
     roundRect(ctx, -2, -3.5, length + 4, 7, 3.5);
     ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.fillRect(0, -2.6, length, 1.4);
     ctx.restore();
     return;
   }

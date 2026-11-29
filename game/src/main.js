@@ -172,7 +172,17 @@ function loop() {
 resize();
 const shot = params.get('shot');
 if (shot) {
-  stageShot(game, shot, { pickTool, showResult, showBudget, toolbar, updateToolbar });
+  stageShot(game, shot, {
+    pickTool,
+    showResult,
+    showBudget,
+    toolbar,
+    updateToolbar,
+    stressView: (on) => {
+      game.stressView = on;
+      showToggle('btn-stress', on);
+    },
+  });
   let painted = 0;
   const paintTwice = () => {
     paint();

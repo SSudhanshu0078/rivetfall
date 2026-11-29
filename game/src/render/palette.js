@@ -19,9 +19,9 @@ export const MATERIAL_COLOURS = {
 /** Stress colour from calm to breaking: cool, then amber, then hot red. */
 export function stressColour(ratio) {
   const r = Math.max(0, Math.min(1, ratio));
-  if (r < 0.5) return mix([86, 170, 214], [120, 200, 110], r / 0.5);
-  if (r < 0.8) return mix([120, 200, 110], [245, 190, 60], (r - 0.5) / 0.3);
-  return mix([245, 190, 60], [235, 60, 40], (r - 0.8) / 0.2);
+  if (r < 0.25) return mix([86, 170, 214], [120, 200, 110], r / 0.25);
+  if (r < 0.5) return mix([120, 200, 110], [245, 190, 60], (r - 0.25) / 0.25);
+  return mix([245, 190, 60], [235, 60, 40], Math.min(1, (r - 0.5) / 0.4));
 }
 
 function mix(a, b, t) {
