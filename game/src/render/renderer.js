@@ -8,6 +8,7 @@ import { createRockTexture, drawTerrain, drawWater } from './terrain.js';
 import { applyCamera } from './camera.js';
 import { drawAnchor, drawBalloon, drawBlock, drawBolt, drawBomb, drawBoulder, drawCargo, drawLinks, drawThruster, drawTruck, drawWheel } from './partsArt.js';
 import { drawEffects } from './effects.js';
+import { drawMotionTrails } from './motionTrails.js';
 import { drawBuildArea, drawFlags, drawGhost, drawGrab, drawHover, drawSpareAnchors, drawZones } from './overlays.js';
 
 /** A painter for one canvas. */
@@ -71,6 +72,7 @@ export function drawFrame(renderer, view) {
 
 /** Everything a run holds, in back-to-front order. */
 export function drawRun(ctx, run, time, stressView) {
+  drawMotionTrails(ctx, run);
   drawLinks(ctx, run.world.links, { stressView });
   for (const body of run.bodies) {
     if (body.kind === 'truck') drawTruck(ctx, body);

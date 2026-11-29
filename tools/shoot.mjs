@@ -14,7 +14,10 @@ const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const outDir = args.includes('--out') ? args[args.indexOf('--out') + 1] : join(root, 'screenshots');
 const port = 8181;
 const debugPort = 9333;
-const shots = JSON.parse(readFileSync(join(root, 'shots.json'), 'utf8'));
+// --query '?shot=cover&at=2' --name probe.jpg takes one extra frame instead of the list.
+const shots = args.includes('--query')
+  ? [{ name: args[args.indexOf('--name') + 1] ?? 'probe.jpg', query: args[args.indexOf('--query') + 1] }]
+  : JSON.parse(readFileSync(join(root, 'shots.json'), 'utf8'));
 
 const browsers = [
   process.env.CHROME,

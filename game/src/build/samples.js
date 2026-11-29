@@ -80,7 +80,7 @@ function rallyBuggy(blueprint) {
  * at its tip, and a ram standing under the arm. When the pistons go out (H) the ram throws the
  * arm up and over and lobs the crate in its hook toward the chimney.
  */
-export function catapult(blueprint) {
+export function catapult(blueprint, load = 'crate') {
   const foot = [860, 660];
   const anchor = [1020, 660];
   const apex = [940, 580];
@@ -93,7 +93,7 @@ export function catapult(blueprint) {
   beam(blueprint, 'wood', apex, tip);
   beam(blueprint, 'wood', tip, [817, 563]);
   beam(blueprint, 'piston', foot, elbow);
-  addPart(blueprint, { type: 'loose', what: 'crate', x: 845, y: 562 });
+  if (load) addPart(blueprint, { type: 'loose', what: load, x: 845, y: 562 });
 }
 
 /** Free Yard: the piston catapult, and a TNT charge at the chimney foot for afterwards. */

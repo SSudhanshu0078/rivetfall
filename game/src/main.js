@@ -183,6 +183,9 @@ if (shot) {
     showBudget,
     toolbar,
     updateToolbar,
+    // ?at=<seconds> and ?box=x0,y0,x1,y1 restage a scene at another moment or framing.
+    at: Number(params.get('at')) || null,
+    box: params.get('box')?.split(',').map(Number) ?? null,
     stressView: (on) => {
       game.stressView = on;
       showToggle('btn-stress', on);

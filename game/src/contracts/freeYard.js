@@ -11,7 +11,7 @@ export const freeYard = {
   title: 'Free Yard',
   kind: 'Sandbox',
   brief: 'Anything goes: build, spawn and wreck. Spawn tools work while it runs; X sets off TNT.',
-  objective: 'No goal: make something wonderful, then break it',
+  objective: 'Free play: build anything, spawn anything, then wreck it',
   size: { width: 2000, height: 900 },
   palette: 'dusk',
   terrain: [

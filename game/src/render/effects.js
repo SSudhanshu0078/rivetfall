@@ -91,16 +91,24 @@ export function dust(fx, x, y, count, size, colour) {
 function blast(fx, x, y, radius) {
   const r = fx.random;
   fx.flashes.push({ x, y, radius: radius * 0.9, life: 0.18, max: 0.18 });
+  // The fireball: a slower, rising glow that outlives the flash.
+  fx.flashes.push({ x, y: y - 10, radius: radius * 0.55, life: 0.6, max: 0.6, rise: 70 });
   fx.rings.push({ x, y, radius: 10, grow: radius * 4, life: 0.35, max: 0.35 });
+  fx.rings.push({ x, y, radius: 6, grow: radius * 2.2, life: 0.6, max: 0.6, dust: true });
   sparks(fx, x, y, 46, 620);
+  for (let i = 0; i < 18; i += 1) {
+    const a = r.range(-Math.PI, 0);
+    const v = r.range(200, 520);
+    emit(fx, { kind: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: r.range(0.7, 1.3), max: 1.3, size: r.range(1.6, 2.8), colour: '#ffd27a', gravity: 420 });
+  }
   for (let i = 0; i < 26; i += 1) {
     const a = r.range(0, Math.PI * 2);
     const v = r.range(30, 200);
     emit(fx, { kind: 'smoke', x: x + r.range(-10, 10), y: y + r.range(-10, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: r.range(1.1, 2.2), max: 2.2, size: r.range(12, 24), colour: r.chance(0.5) ? '#7a6f63' : '#a49582', gravity: -40 });
   }
-  for (let i = 0; i < 12; i += 1) {
+  for (let i = 0; i < 22; i += 1) {
     const a = r.range(0, Math.PI * 2);
-    emit(fx, { kind: 'fire', x, y, vx: Math.cos(a) * r.range(60, 180), vy: Math.sin(a) * r.range(60, 180) - 40, life: r.range(0.3, 0.55), max: 0.55, size: r.range(12, 22), colour: '#ff9a3a', gravity: -60 });
+    emit(fx, { kind: 'fire', x, y, vx: Math.cos(a) * r.range(60, 200), vy: Math.sin(a) * r.range(60, 200) - 60, life: r.range(0.35, 0.85), max: 0.85, size: r.range(14, 30), colour: '#ff9a3a', gravity: -90 });
   }
 }
 
@@ -168,7 +176,10 @@ export function updateEffects(fx, dt, terrain = null) {
     }
   }
   fx.particles = fx.particles.filter((p) => p.life > 0);
-  for (const f of fx.flashes) f.life -= dt;
+  for (const f of fx.flashes) {
+    f.life -= dt;
+    if (f.rise) f.y -= f.rise * dt;
+  }
   fx.flashes = fx.flashes.filter((f) => f.life > 0);
   for (const ring of fx.rings) {
     ring.life -= dt;
@@ -240,9 +251,9 @@ export function drawEffects(ctx, fx) {
   }
   ctx.globalCompositeOperation = 'source-over';
   for (const ring of fx.rings) {
-    ctx.globalAlpha = (ring.life / ring.max) * 0.7;
-    ctx.strokeStyle = '#fff1d0';
-    ctx.lineWidth = 3;
+    ctx.globalAlpha = (ring.life / ring.max) * (ring.dust ? 0.35 : 0.7);
+    ctx.strokeStyle = ring.dust ? '#d9c7a6' : '#fff1d0';
+    ctx.lineWidth = ring.dust ? 10 : 3;
     ctx.beginPath();
     ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
     ctx.stroke();

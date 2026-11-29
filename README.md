@@ -9,7 +9,7 @@ apart. Bolt timber, steel, road deck, rope and springs between joints; add wheel
 balloons, thrusters and hydraulic pistons; drop crates, stone, boulders, bombs and TNT. Press Space and the yard
 runs: every beam carries a real load, glows as it nears its strength, and snaps when it passes it.
 
-![The Free Yard: a balloon sky-crane, a piston catapult lobbing a crate, a buggy and a chimney coming down](screenshots/1-yard-chimney-down.jpg)
+![The Free Yard: a rocket buggy jumping off the ledge, a balloon sky-crane, a piston catapult and a chimney blown apart in mid-fall](screenshots/1-yard-chimney-down.jpg)
 
 ## Contracts
 
@@ -48,7 +48,9 @@ links as capsules and terrain as solid polygons, with Coulomb friction. A piston
 a little every sub-step, speeding up and slowing down like a ram, so it can throw a catapult arm
 without hammering its own frame apart. The stress view (`V`) colours every member by the share of
 its strength it carries. Blasts push, shatter
-nearby blocks and break mortar, so a chimney falls toward the side you cut. Sound is synthesised
+nearby blocks and break mortar, so a chimney falls toward the side you cut; each one throws a
+flash, a rising fireball, a shock ring and a dust ring. Anything moving fast leaves a short speed
+streak (`render/motionTrails.js`), drawn from the live node velocities. Sound is synthesised
 with Web Audio; there are no image or audio files.
 
 ## Run it
