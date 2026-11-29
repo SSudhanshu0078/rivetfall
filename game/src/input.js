@@ -38,6 +38,7 @@ export function createInput(canvas, handlers) {
     if (key === 'escape') return handlers.escape();
     if (key === 'r') return handlers.reset();
     if (key === 'x') return handlers.detonate();
+    if (key === 'h') return handlers.pistons();
     if (key === 'v') return handlers.toggle('stress');
     if (key === 'm') return handlers.toggle('slowmo');
     if (key === 'n') return handlers.toggle('sound');

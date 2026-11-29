@@ -5,7 +5,7 @@
 
 import { STEP } from './core/config.js';
 import { addPart, clearBlueprint } from './build/blueprint.js';
-import { beam, joint, loadSample, SAMPLES } from './build/samples.js';
+import { beam, catapult, joint, loadSample, SAMPLES } from './build/samples.js';
 import { selectTool, updateGhost } from './build/editor.js';
 import { openContract, rebuildPreview, startRun, stepFrame } from './game.js';
 import { detonate } from './run/simulation.js';
@@ -59,9 +59,11 @@ function yardShowcase(blueprint) {
   addPart(blueprint, { type: 'wheel', at: joint(blueprint, ...rear), motor: true });
   addPart(blueprint, { type: 'wheel', at: joint(blueprint, ...front), motor: true });
   // Charges at the chimney's left foot: the cut side is the side it falls.
-  addPart(blueprint, { type: 'loose', what: 'tnt', x: 1163, y: 644.5 });
   addPart(blueprint, { type: 'loose', what: 'tnt', x: 1133, y: 644.5 });
+  addPart(blueprint, { type: 'loose', what: 'tnt', x: 1163, y: 644.5 });
+  catapult(blueprint);
 }
+
 
 const SCENES = {
   /** Cover: everything moving at once in the Free Yard, the chimney mid-collapse. */
@@ -74,15 +76,16 @@ const SCENES = {
     fitBox(game.camera, 300, 230, 1560, 760);
     let fired = false;
     playFor(game, 2.25, (run) => {
-      run.controls.drive = run.time > 0.7 ? 1 : 0;
+      run.controls.drive = run.time > 1.5 ? 1 : 0;
       run.controls.thrust = run.time > 0.4;
+      run.controls.piston = run.time > 1.65;
       if (!fired && run.time > 1.35) {
         fired = true;
         detonate(run);
       }
     });
-    selectTool(game.editor, 'tnt');
-    ui.updateToolbar(ui.toolbar, game.contract.tools, 'tnt');
+    selectTool(game.editor, 'piston');
+    ui.updateToolbar(ui.toolbar, game.contract.tools, 'piston');
   },
   /** Build mode on the gorge: the truss half drawn, a timber beam being dragged. */
   build(game, ui) {

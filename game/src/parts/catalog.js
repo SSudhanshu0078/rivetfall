@@ -16,6 +16,7 @@ export const TOOLS = [
   { id: 'motor', shelf: SHELF_BUILD, label: 'Motor', key: '7', place: 'joint', cost: 140, blurb: 'Driven wheel. A/D or arrows.' },
   { id: 'balloon', shelf: SHELF_BUILD, label: 'Balloon', key: '8', place: 'joint', cost: 45, blurb: 'Lifts about 3 crates of weight.' },
   { id: 'thruster', shelf: SHELF_BUILD, label: 'Thruster', key: '9', place: 'link', cost: 120, blurb: 'Drag nozzle to nose. Fires on W.' },
+  { id: 'piston', shelf: SHELF_BUILD, label: 'Piston', key: '0', place: 'link', material: 'piston', blurb: 'Ram that shoots out to 1.7x on H, and back.' },
   { id: 'crate', shelf: SHELF_SPAWN, label: 'Crate', key: 'Q', place: 'loose', cost: 15, blurb: 'Light wooden crate.' },
   { id: 'stone', shelf: SHELF_SPAWN, label: 'Stone', key: 'E', place: 'loose', cost: 25, blurb: 'Heavy dressed block.' },
   { id: 'boulder', shelf: SHELF_SPAWN, label: 'Boulder', key: 'B', place: 'loose', cost: 40, blurb: 'Rolls and crushes.' },

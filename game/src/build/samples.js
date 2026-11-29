@@ -75,14 +75,30 @@ function rallyBuggy(blueprint) {
   addPart(blueprint, { type: 'wheel', at: joint(blueprint, ...front), motor: true });
 }
 
-/** Free Yard: a balloon-lifted bomb hauler next to the tower. */
-function yardHauler(blueprint) {
-  beam(blueprint, 'steel', [620, 600], [720, 600]);
-  beam(blueprint, 'wood', [620, 600], [670, 560]);
-  beam(blueprint, 'wood', [720, 600], [670, 560]);
-  addPart(blueprint, { type: 'wheel', at: joint(blueprint, 620, 600), motor: true });
-  addPart(blueprint, { type: 'wheel', at: joint(blueprint, 720, 600), motor: true });
-  addPart(blueprint, { type: 'balloon', at: joint(blueprint, 670, 560) });
+/**
+ * A piston catapult on the two floor anchors: a timber A-frame, a hinged timber arm with a hook
+ * at its tip, and a ram standing under the arm. When the pistons go out (H) the ram throws the
+ * arm up and over and lobs the crate in its hook toward the chimney.
+ */
+export function catapult(blueprint) {
+  const foot = [860, 660];
+  const anchor = [1020, 660];
+  const apex = [940, 580];
+  const elbow = [875, 598];
+  const tip = [822, 585];
+  beam(blueprint, 'wood', foot, apex);
+  beam(blueprint, 'wood', anchor, apex);
+  beam(blueprint, 'wood', apex, elbow);
+  beam(blueprint, 'wood', elbow, tip);
+  beam(blueprint, 'wood', apex, tip);
+  beam(blueprint, 'wood', tip, [817, 563]);
+  beam(blueprint, 'piston', foot, elbow);
+  addPart(blueprint, { type: 'loose', what: 'crate', x: 845, y: 562 });
+}
+
+/** Free Yard: the piston catapult, and a TNT charge at the chimney foot for afterwards. */
+function yardCatapult(blueprint) {
+  catapult(blueprint);
   addPart(blueprint, { type: 'loose', what: 'tnt', x: 1150, y: 644.5 });
 }
 
@@ -92,7 +108,7 @@ export const SAMPLES = {
   sky: { build: skyKite, pilot: (run) => { run.controls.thrust = run.time > 0.8 && run.time < 5.8; } },
   demolition: { build: demolitionCharges, pilot: (run) => { if (!run.props.fired && run.time > 1.2) { run.props.fired = true; detonate(run); } } },
   rally: { build: rallyBuggy, pilot: (run) => { run.controls.drive = run.time > 0.6 ? 1 : 0; } },
-  yard: { build: yardHauler, pilot: (run) => { run.controls.drive = run.time > 0.6 ? 1 : 0; } },
+  yard: { build: yardCatapult, pilot: (run) => { run.controls.piston = run.time > 1; } },
 };
 
 /** Replace the unlocked parts of `blueprint` with the contract's sample. */

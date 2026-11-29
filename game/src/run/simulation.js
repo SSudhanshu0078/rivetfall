@@ -3,7 +3,7 @@
 // by the contract's goal. A run keeps going after it is won or lost, so the wreck plays out.
 
 import { createPhysicsWorld, stepWorld } from '../physics/world.js';
-import { balloonActuator, createControls, fuseActuator, grabActuator, motorActuator, thrusterActuator } from '../physics/actuators.js';
+import { balloonActuator, createControls, fuseActuator, grabActuator, motorActuator, pistonActuator, thrusterActuator } from '../physics/actuators.js';
 import { assembleBlueprint, spawnLoose } from './assemble.js';
 import { blueprintCost } from '../build/blueprint.js';
 import { toolCost } from '../parts/catalog.js';
@@ -24,6 +24,7 @@ export function createRun(contract, blueprint) {
     playerLinks: [],
     wheels: [],
     thrusters: [],
+    pistons: [],
     balloons: [],
     charges: [],
     bodies: [],
@@ -39,6 +40,7 @@ export function createRun(contract, blueprint) {
   world.actuators.push(motorActuator(run.wheels, run.controls));
   world.actuators.push(thrusterActuator(run.thrusters, run.controls));
   world.actuators.push(balloonActuator(run.balloons, run.controls));
+  world.actuators.push(pistonActuator(run.pistons, run.controls));
   world.actuators.push(fuseActuator(run.charges));
   world.actuators.push(grabActuator(run.controls));
   return run;

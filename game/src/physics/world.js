@@ -222,6 +222,8 @@ function solveLinks(world, h) {
     const dy = b.y - a.y;
     const length = Math.sqrt(dx * dx + dy * dy);
     if (length < 1e-6) continue;
+    // A piston's length runs at its rate a little every sub-step, never in one jump.
+    if (link.restRate) link.rest = Math.min(link.restMax, Math.max(link.restMin, link.rest + link.restRate * h));
     const c = length - link.rest;
     if (link.tensionOnly && c <= 0) continue;
     const alpha = link.compliance / h2;

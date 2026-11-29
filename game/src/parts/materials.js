@@ -68,6 +68,23 @@ export const MATERIALS = {
     tensionOnly: false,
     snap: 'sparks',
   },
+  // A hydraulic ram: rigid like steel, but its rest length runs out to `stroke` times longer
+  // while the player has the pistons out (H), and back in again.
+  piston: {
+    id: 'piston',
+    name: 'Hydraulic piston',
+    costPerPx: 1.4,
+    massPerPx: 0.05,
+    strength: 320000,
+    compliance: 4e-9,
+    maxLength: 110,
+    thick: 5,
+    collide: true,
+    tensionOnly: false,
+    snap: 'sparks',
+    stroke: 1.7,
+    speed: 3.2,
+  },
   // Links the game makes itself (wheel spokes, crate frames, thruster housings): never bought.
   frame: {
     id: 'frame',

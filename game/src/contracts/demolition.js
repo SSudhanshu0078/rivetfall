@@ -28,7 +28,7 @@ export const demolition = {
   view: { x0: 340, y0: 190, x1: 1600, y1: 720 },
   buildArea: { x0: 780, y0: 260, x1: 1320, y1: GROUND },
   budget: 400,
-  tools: ['tnt', 'bomb', 'boulder', 'wood', 'steel', 'rope', 'spring', 'wheel', 'motor', 'erase'],
+  tools: ['tnt', 'bomb', 'boulder', 'wood', 'steel', 'rope', 'spring', 'piston', 'wheel', 'motor', 'erase'],
   liveSpawn: true,
   stars: [
     { label: 'Spend under $240', test: (run) => run.spent <= 240 },

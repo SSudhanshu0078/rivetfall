@@ -6,10 +6,10 @@
 
 **Rivetfall** is a 2D physics sandbox about building things and watching them hold, fly or fall
 apart. Bolt timber, steel, road deck, rope and springs between joints; add wheels, motors,
-balloons and thrusters; drop crates, stone, boulders, bombs and TNT. Press Space and the yard
+balloons, thrusters and hydraulic pistons; drop crates, stone, boulders, bombs and TNT. Press Space and the yard
 runs: every beam carries a real load, glows as it nears its strength, and snaps when it passes it.
 
-![The Free Yard: a balloon sky-crane, a buggy and a chimney coming down](screenshots/1-yard-chimney-down.jpg)
+![The Free Yard: a balloon sky-crane, a piston catapult lobbing a crate, a buggy and a chimney coming down](screenshots/1-yard-chimney-down.jpg)
 
 ## Contracts
 
@@ -19,7 +19,7 @@ runs: every beam carries a real load, glows as it nears its strength, and snaps 
 | Kestrel Mesa | Flight | Fly a cargo box over a canyon on balloons and thrusters and land it on a pad |
 | Old Mill Chimney | Demolition | Fell a stone chimney into the rubble yard without hitting the signal house |
 | Scree Hill Rally | Vehicle | Build a car round the driver's seat and drive it to the summit |
-| Free Yard | Sandbox | No goal, no budget, every tool, and spawning works while it runs |
+| Free Yard | Sandbox | No goal, no budget, every tool, and spawning works while it runs; its sample is a piston catapult |
 
 Each paid contract has a budget and three stars (finish it, finish it cheaply, finish it well),
 and a foreman's **Sample** design that wins it.
@@ -29,10 +29,11 @@ and a foreman's **Sample** design that wins it.
 | | |
 | --- | --- |
 | Drag from a joint | build a beam (click-click to chain; Shift places off the grid) |
-| `1`–`9`, `Q E B F T G Del` | pick a tool |
+| `1`–`9`, `0`, `Q E B F T G Del` | pick a tool |
 | `Space` / `R` | run or stop / retry |
 | `A` `D` (arrows) | drive motor wheels |
 | `W` / `S` | fire thrusters / vent balloons |
+| `H` | pistons out / in |
 | `X` | detonate TNT |
 | `V` `M` `N` | stress view, slow motion, sound |
 | Right-drag, wheel | pan, zoom |
@@ -43,7 +44,10 @@ and a foreman's **Sample** design that wins it.
 The simulation is written from scratch in `game/src/physics/`: point masses joined by links,
 stepped with small-step XPBD (20 sub-steps a frame). A link's force comes straight from its XPBD
 multiplier, so the stress you see is the load the solver carries. Contacts treat nodes as circles,
-links as capsules and terrain as solid polygons, with Coulomb friction. Blasts push, shatter
+links as capsules and terrain as solid polygons, with Coulomb friction. A piston is a link whose rest length the solver walks out to 1.7 times and back
+a little every sub-step, speeding up and slowing down like a ram, so it can throw a catapult arm
+without hammering its own frame apart. The stress view (`V`) colours every member by the share of
+its strength it carries. Blasts push, shatter
 nearby blocks and break mortar, so a chimney falls toward the side you cut. Sound is synthesised
 with Web Audio; there are no image or audio files.
 

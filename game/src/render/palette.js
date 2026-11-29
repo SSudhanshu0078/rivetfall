@@ -14,6 +14,7 @@ export const MATERIAL_COLOURS = {
   road: { body: '#3d3b3d', dark: '#1f1e20', light: '#6e6a66', stripe: '#f1c246' },
   rope: { body: '#b89466', dark: '#6f5636', light: '#e0c799' },
   spring: { body: '#a9b3bb', dark: '#4f5a63', light: '#e4ecf1' },
+  piston: { body: '#b8432f', dark: '#4a1f18', light: '#e8836a', stripe: '#f1c246' },
 };
 
 /** Stress colour from calm to breaking: cool, then amber, then hot red. */

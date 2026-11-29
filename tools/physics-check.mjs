@@ -1,7 +1,8 @@
 // Headless checks of the physics engine (node tools/physics-check.mjs): a stone stack must stand,
-// a timber bridge must carry a crate, a motor wheel must roll, and a TNT blast must topple stones.
+// a timber bridge must carry a crate, a motor wheel must roll, a TNT blast must topple stones, and
+// a hydraulic piston must lift a load out to its stroke and set it down again.
 import { addLink, addMass, addNode, createPhysicsWorld, newGroup, stepWorld } from '../game/src/physics/world.js';
-import { createControls, fuseActuator, motorActuator } from '../game/src/physics/actuators.js';
+import { createControls, fuseActuator, motorActuator, pistonActuator } from '../game/src/physics/actuators.js';
 import { makeCrate, makeStone, makeTnt, makeWheel } from '../game/src/parts/bodies.js';
 import { MATERIALS } from '../game/src/parts/materials.js';
 
@@ -87,4 +88,31 @@ const report = (name, ok, detail) => console.log(`${ok ? 'PASS' : 'FAIL'} ${name
   const moved = stones.filter((s) => Math.abs(s.nodes[0].x - s.nodes[0].px) > 0 || s.nodes[0].x > 1000 || s.nodes[0].y > 590).length;
   const fallen = stones.filter((s) => s.nodes.every((n) => n.y > 540)).length;
   report('TNT topples the wall', fallen > 8, `${fallen} of ${stones.length} stones now low, ${moved} moved`);
+}
+
+// 5. A hydraulic piston on a hinged arm lifts a 5-mass load out to its stroke, then lowers it.
+{
+  const world = createPhysicsWorld([ground]);
+  const controls = createControls();
+  const group = newGroup(world, false);
+  const hinge = addNode(world, 300, 600, 0, { group });
+  const foot = addNode(world, 400, 600, 0, { group });
+  const elbow = addNode(world, 400, 520, 1, { group });
+  const tip = addNode(world, 480, 520, 5, { group });
+  addLink(world, hinge, elbow, MATERIALS.steel, { group });
+  addLink(world, elbow, tip, MATERIALS.steel, { group });
+  addLink(world, hinge, tip, MATERIALS.steel, { group });
+  const ram = addLink(world, foot, elbow, MATERIALS.piston, { group });
+  ram.base = ram.rest;
+  world.actuators.push(pistonActuator([ram], controls));
+  run(world, 1);
+  const rest = tip.y;
+  controls.piston = true;
+  run(world, 1.5);
+  const raised = tip.y;
+  controls.piston = false;
+  const ms = run(world, 1.5);
+  const lowered = tip.y;
+  const lift = rest - raised;
+  report('piston lifts and lowers a load', lift > 50 && Math.abs(lowered - rest) < 6 && !ram.broken, `tip rose ${lift.toFixed(0)}px, back within ${Math.abs(lowered - rest).toFixed(1)}px, ram ${ram.rest.toFixed(0)}px, ${ms.toFixed(2)} ms/frame`);
 }

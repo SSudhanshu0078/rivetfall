@@ -29,7 +29,7 @@ export const freeYard = {
   view: { x0: 120, y0: 260, x1: 1880, y1: 800 },
   buildArea: { x0: 0, y0: 120, x1: 2000, y1: 900 },
   budget: Infinity,
-  tools: ['wood', 'steel', 'road', 'rope', 'spring', 'wheel', 'motor', 'balloon', 'thruster', 'crate', 'stone', 'boulder', 'bomb', 'tnt', 'grab', 'erase'],
+  tools: ['wood', 'steel', 'road', 'rope', 'spring', 'wheel', 'motor', 'balloon', 'thruster', 'piston', 'crate', 'stone', 'boulder', 'bomb', 'tnt', 'grab', 'erase'],
   liveSpawn: true,
   stars: [],
   setup(run) {

@@ -20,7 +20,7 @@ export function showBrief(contract, savedStars) {
   });
   const keys = [
     'Drag from a joint to build · <kbd>Space</kbd> run · <kbd>R</kbd> retry',
-    '<kbd>A</kbd><kbd>D</kbd> drive · <kbd>W</kbd> thrust · <kbd>S</kbd> vent · <kbd>X</kbd> detonate',
+    '<kbd>A</kbd><kbd>D</kbd> drive · <kbd>W</kbd> thrust · <kbd>S</kbd> vent · <kbd>H</kbd> pistons · <kbd>X</kbd> detonate',
   ];
   $('keys').innerHTML = keys.join('<br>');
 }

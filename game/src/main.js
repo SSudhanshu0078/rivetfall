@@ -90,6 +90,11 @@ const input = createInput(canvas, {
     cancelPlacement(game.editor);
   },
   detonate: () => fireDetonator(game),
+  pistons: () => {
+    if (game.building || !game.run) return;
+    game.run.controls.piston = !game.run.controls.piston;
+    if (game.run.pistons.length) playSound(sound, 'place');
+  },
   history: (action) => editHistory(game, action),
   toggle: (what) => {
     if (what === 'stress') game.stressView = !game.stressView;

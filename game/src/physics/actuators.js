@@ -6,7 +6,7 @@ import { explode } from './explosions.js';
 
 /** The throttle shared by every actuator of one run. */
 export function createControls() {
-  return { drive: 0, thrust: false, vent: false, autoDrive: 0, grab: null };
+  return { drive: 0, thrust: false, vent: false, piston: false, autoDrive: 0, grab: null };
 }
 
 /** Wheel motors: torque spread over the rim as tangential forces, eased off near top speed. */
@@ -83,6 +83,36 @@ export function balloonActuator(balloons, controls) {
       for (const balloon of balloons) {
         balloon.venting = controls.vent;
         balloon.node.lift = balloon.lift * (controls.vent ? 0.5 : 1);
+      }
+    },
+  };
+}
+
+/**
+ * Hydraulic pistons: while the pistons are out (H), each one's rest length runs toward its
+ * stroke, and back to its built length when they come in. The ram speeds up and slows down
+ * like a real one (a length that jumped would hit the load like a hammer and snap the frame);
+ * the solver moves the rest length a little each sub-step and pushes whatever is bolted to
+ * either end, so a ram can flip a catapult arm, lift a drawbridge or kick a block.
+ */
+export function pistonActuator(pistons, controls) {
+  return {
+    kind: 'pistons',
+    apply(world, dt) {
+      for (const link of pistons) {
+        if (link.broken) continue;
+        const top = link.base * link.material.speed;
+        const accel = top / 0.25;
+        link.restMin = link.base;
+        link.restMax = link.base * link.material.stroke;
+        const target = controls.piston ? link.restMax : link.restMin;
+        const left = target - link.rest;
+        // The fastest speed that can still stop at the end of the stroke.
+        const reach = Math.min(top, Math.sqrt(2 * accel * Math.abs(left)));
+        const wanted = Math.abs(left) < 0.05 ? 0 : Math.sign(left) * reach;
+        const rate = link.restRate ?? 0;
+        link.restRate = rate + Math.max(-accel * dt, Math.min(accel * dt, wanted - rate));
+        link.moving = link.restRate !== 0;
       }
     },
   };

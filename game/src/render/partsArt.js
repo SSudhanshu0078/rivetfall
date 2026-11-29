@@ -102,6 +102,26 @@ export function drawBeam(ctx, kind, ax, ay, bx, by, stress = 0, options = {}) {
       ctx.stroke();
       ctx.setLineDash([]);
     }
+  } else if (kind === 'piston') {
+    // Barrel from the a end, polished rod sliding out of it to the b end.
+    const barrel = Math.min(length - 4, (options.base ?? length) * 0.62);
+    ctx.fillStyle = '#c9d3da';
+    roundRect(ctx, barrel - 2, -2.4, length - barrel + 2, 4.8, 2.4);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.fillRect(barrel, -1.6, length - barrel - 2, 1.1);
+    ctx.fillStyle = colours.dark;
+    roundRect(ctx, -3, -6, barrel + 3, 12, 3);
+    ctx.fill();
+    ctx.fillStyle = colours.body;
+    roundRect(ctx, -1.5, -4.6, barrel, 9.2, 2.5);
+    ctx.fill();
+    ctx.fillStyle = colours.light;
+    ctx.fillRect(1, -3.8, barrel - 5, 1.6);
+    ctx.fillStyle = colours.dark;
+    ctx.fillRect(barrel - 5, -6.5, 4, 13);
+    ctx.fillStyle = colours.stripe;
+    ctx.fillRect(barrel * 0.3, -4.6, 3, 9.2);
   } else if (kind === 'spring') {
     const coils = Math.max(4, Math.round(length / 7));
     ctx.strokeStyle = colours.dark;
@@ -152,7 +172,7 @@ export function drawLinks(ctx, links, options = {}) {
       const soft = link.kind === 'rope' || link.kind === 'tether' || link.kind === 'spring';
       if ((pass === 0) !== soft) continue;
       const stress = link.strength < Infinity ? link.load / link.strength : 0;
-      drawBeam(ctx, link.kind, link.a.x, link.a.y, link.b.x, link.b.y, stress, { stressView: options.stressView && link.tag?.part && link.kind !== 'tether' });
+      drawBeam(ctx, link.kind, link.a.x, link.a.y, link.b.x, link.b.y, stress, { stressView: options.stressView && link.tag?.part && link.kind !== 'tether', base: link.base });
     }
   }
 }
@@ -602,7 +622,11 @@ export function drawToolIcon(ctx, id, size) {
   ctx.translate(size / 2, size / 2);
   const s = size / 44;
   ctx.scale(s, s);
-  if (['wood', 'steel', 'road', 'rope', 'spring'].includes(id)) {
+  if (id === 'piston') {
+    drawBeam(ctx, id, -16, 11, 16, -11, 0, { base: 26 });
+    drawBolt(ctx, -16, 11, 3);
+    drawBolt(ctx, 16, -11, 3);
+  } else if (['wood', 'steel', 'road', 'rope', 'spring'].includes(id)) {
     drawBeam(ctx, id, -15, 10, 15, -10, 0);
     drawBolt(ctx, -15, 10, 3);
     drawBolt(ctx, 15, -10, 3);

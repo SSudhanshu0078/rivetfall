@@ -48,6 +48,10 @@ export function assembleBlueprint(run, blueprint) {
     addMass(a, mass / 2);
     addMass(b, mass / 2);
     run.playerLinks.push(link);
+    if (material.stroke) {
+      link.base = link.rest;
+      run.pistons.push(link);
+    }
   }
 
   for (const part of blueprint.parts) {
